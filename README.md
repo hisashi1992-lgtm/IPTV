@@ -1,6 +1,6 @@
-# IPTV Jade Lab
+# IPTV
 
-Simple browser-based test bench for community-listed TVB Jade HLS sources.
+Browser-based HLS player with a dedicated mobile web app and F1 Race Centre.
 
 ## Preview
 
@@ -16,7 +16,7 @@ GitHub Pages availability depends on repository settings and deployment status.
 - https://github.com/IHKHK/hk-iptv/blob/main/hk_live.m3u
 - https://github.com/s14685/tv/blob/main/iptvhk.txt
 
-Sources are not verified live in Malaysia, and their rights to re-stream are not established. Testing does not bypass CORS, authentication, geoblocking, or other access controls.
+Sources are not verified live in Malaysia, and their rights to re-stream are not established. Playback does not bypass CORS, authentication, geoblocking, or other access controls.
 
 ## Technology
 
@@ -29,4 +29,4 @@ Static HTML + hls.js. Provides source selection, playback, status, errors, reloa
 | Web App | `webapp/` | [Web App](./webapp/index.html) |
 | F1 Race Centre | `f1/` | [Split view](./f1/index.html) |
 
-The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required. Existing web and web app files are unchanged.
+The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required.
