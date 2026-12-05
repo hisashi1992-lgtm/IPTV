@@ -25,7 +25,8 @@ button:disabled{animation:none!important;opacity:.5;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){button,.nav-link{animation:none!important;transition:none!important}}
 
 /* Figma Aurora Gradient brand symbol, node 21:787. */
-header .brand .iptv-brand-logo{width:44px;height:32px;object-fit:contain;flex:none}.race-header-label{font-size:14px;font-weight:600;color:#c9d3e2;margin-left:auto}
+header .brand .iptv-brand-logo{width:44px;height:32px;object-fit:contain;flex:none}.race-header-label{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 17px;margin-left:auto;border:2px solid transparent;border-radius:10px;white-space:nowrap;font-size:14px;font-weight:800;font-style:italic;letter-spacing:-.025em;color:#fff;background:linear-gradient(115deg,#d90000,#f52216 55%,#c70000) padding-box,conic-gradient(from var(--orbit-angle),#f22a1e 0deg,#e41b10 205deg,#ff4030 251deg,#ffb2a9 284deg,#fff 305deg,#fff 319deg,#ff5246 340deg,#e41b10 359deg) border-box;box-shadow:0 0 15px #ff281e44,inset 0 1px 0 #ffffff22;animation:orbit-beam 2.5s linear infinite;cursor:default;user-select:none}
+@media(prefers-reduced-motion:reduce){.race-header-label{animation:none}}
 /* Live timing v2 · compact timing tower, tabular numbers, selected-state beam */
 .timing-card{padding:14px;min-width:0}.timing-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.timing-fastest{font-size:12px;color:#d6b1ff;white-space:normal}
 .timing-scroll{overflow:auto;max-height:520px;overscroll-behavior:contain;margin-top:12px;border:1px solid #303847;border-radius:9px;background:#10141c;scrollbar-color:#485365 #151923}
