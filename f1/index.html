@@ -27,6 +27,10 @@ button:disabled{animation:none!important;opacity:.5;cursor:not-allowed}
 /* Figma Aurora Gradient brand symbol, node 21:787. */
 header .brand .iptv-brand-logo{width:44px;height:32px;object-fit:contain;flex:none}.race-header-label{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 17px;margin-left:auto;border:2px solid transparent;border-radius:10px;white-space:nowrap;font-size:14px;font-weight:800;font-style:italic;letter-spacing:-.025em;color:#fff;background:linear-gradient(115deg,#d90000,#f52216 55%,#c70000) padding-box,conic-gradient(from var(--orbit-angle),#f22a1e 0deg,#e41b10 205deg,#ff4030 251deg,#ffb2a9 284deg,#fff 305deg,#fff 319deg,#ff5246 340deg,#e41b10 359deg) border-box;box-shadow:0 0 15px #ff281e44,inset 0 1px 0 #ffffff22;animation:orbit-beam 2.5s linear infinite;cursor:default;user-select:none}
 @media(prefers-reduced-motion:reduce){.race-header-label{animation:none}}
+/* Centre the racing label independently of side content. */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}header .brand{justify-self:start;min-width:0}header .race-header-label{grid-column:2;grid-row:1;justify-self:center;margin:0}header>small{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:460px){header{padding:10px 8px;gap:4px}header .brand{gap:5px}header .brand .iptv-brand-logo{width:30px;height:23px}header .brand strong{font-size:16px}header .race-header-label{font-size:12px;padding:8px 9px;min-height:36px}}
+@media(max-width:340px){header .brand strong{display:none}}
 /* Live timing v2 · compact timing tower, tabular numbers, selected-state beam */
 .timing-card{padding:14px;min-width:0}.timing-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.timing-fastest{font-size:12px;color:#d6b1ff;white-space:normal}
 .timing-scroll{overflow:auto;max-height:520px;overscroll-behavior:contain;margin-top:12px;border:1px solid #303847;border-radius:9px;background:#10141c;scrollbar-color:#485365 #151923}
