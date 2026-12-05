@@ -7,7 +7,7 @@ Simple browser-based test bench for community-listed TVB Jade HLS sources.
 To publish: GitHub → Settings → Pages → Deploy from a branch → main / (root).
 Expected URL after successful GitHub Pages deployment: https://hisashi1992-lgtm.github.io/IPTV/
 
-Note: The repository currently appears private; GitHub Pages availability depends on account permissions and repository visibility.
+GitHub Pages availability depends on repository settings and deployment status.
 
 ## GitHub source references
 
@@ -21,3 +21,12 @@ Sources are not verified live in Malaysia, and their rights to re-stream are not
 ## Technology
 
 Static HTML + hls.js. Provides source selection, playback, status, errors, reload, fullscreen, and custom URL entry.
+## Three independent versions
+
+| Version | Folder | Entry |
+|---|---|---|
+| Original web | root | [Web](./index.html) |
+| Web App | `webapp/` | [Web App](./webapp/index.html) |
+| F1 Race Centre | `f1/` | [Split view](./f1/index.html) |
+
+The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required. Existing web and web app files are unchanged.
