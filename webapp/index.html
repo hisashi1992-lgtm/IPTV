@@ -72,7 +72,7 @@ body.cinema .player,body.pocketLocked .player{backdrop-filter:none;-webkit-backd
 #playlistScanStatus{padding:10px 12px;border-radius:var(--r-control,16px);background:var(--glass-control);border:1px solid var(--glass-edge-soft);color:var(--glass-text)}
 </style></head><body><main class="shell">
 <div class="layout"><section class="panel player"> <header class="top"><div><div class="brand">IPTV</div><p class="sub">LIVE TV</p></div></header><div class="screen" id="screen"><video id="video" controls playsinline crossorigin="anonymous"></video><div class="waiting" id="waiting"><span>▶</span><small>LIVE TV</small></div><div id="pocketShield"><button id="pocketUnlock" aria-label="連按三次解鎖">🔒 ×3</button></div><button id="cinemaExit" aria-label="離開全螢幕">×</button><button id="closefloat" aria-label="關閉浮窗">×</button></div><div class="screen-actions"><button id="pip">▣ 浮窗</button><button id="full">⛶ 全螢幕</button></div><div class="player-info"><div class="row"><h2 id="current">TVB 翡翠台</h2><span class="badge" id="state">未測試</span></div><div class="muted" id="detail">會顯示載入／播放結果。來源可能已失效、跨域限制或者地區限制。</div><div class="controls"><button class="primary" id="play">▶ 播放</button><button id="retry">↻ 重試</button><button id="next">下一個頻道</button><button id="channels">節目列表</button></div><div class="muted" id="aodAudio" role="status" hidden style="margin:10px 0;overflow-wrap:anywhere"></div><details class="extras"><summary>播放設定</summary><div class="controls"><button id="copylog">複製診斷</button><button id="landscape">鎖定橫屏</button><button id="awake">保持亮屏</button><label><input type="checkbox" id="auto" checked> 自動切換 TVB Plus</label><button id="stop">■ 停止</button><button id="install" hidden>安裝 App</button></div><div class="muted" id="streamStats" aria-live="off" style="margin:8px 0;overflow-wrap:anywhere">串流診斷：等待播放</div><div class="log" id="log" aria-live="polite">Ready. 請選擇來源。</div></details></div></section>
-<aside class="panel side"><h3>Select Channel</h3><p class="muted">9 個頻道 + 4 條 AOD 測試線路</p><div id="filters" class="controls"></div><div id="sources"></div><section id="playlistLab" aria-labelledby="playlistTitle"><h3 id="playlistTitle">香港／大馬 · 清單測試</h3><p class="muted">TVAPP 提供的四個公開清單。逐個載入，僅測試你有權播放的頻道；不使用代理。</p><div id="playlistProviders" class="playlist-providers"></div><label for="playlistQuery" class="muted playlist-label">搜尋頻道</label><input id="playlistQuery" type="search" placeholder="翡翠台、ViuTV、Astro AOD…" autocomplete="off"><p id="playlistStatus" class="muted" role="status" aria-live="polite">選擇清單開始測試。</p><div class="playlist-providers" id="playlistScanControls" hidden><button id="playlistAuto">▶ 自動試台</button><button id="playlistScanStop" disabled>■ 停止試台</button></div><p id="playlistScanStatus" class="muted" role="status" hidden></p><div id="playlistResults"></div></section><h3 style="margin-top:23px">自行貼上 M3U8</h3><p class="muted">只貼你有權使用嘅公開 HLS 網址。不會上傳至伺服器。</p><div class="inputrow"><input id="url" type="url" placeholder="https://example.com/live.m3u8" aria-label="HLS URL"><button id="custom">測試</button></div></aside></div></main><dialog id='guide'><div class='row'><strong id='guideTitle'>節目列表</strong><button id='guideClose'>關閉</button></div><p class='muted' id='guideStatus'></p><div id='guideRows'></div><button id='guideRefresh'>更新節目表</button><div id='guideLinks' class='controls'></div></dialog>
+<aside class="panel side"><h3>Select Channel</h3><p class="muted">9 個頻道 · 測試清單獨立顯示</p><div id="filters" class="controls"></div><div id="sources"></div><section id="playlistLab" aria-labelledby="playlistTitle"><h3 id="playlistTitle">GitHub · IPTV 測試區</h3><p class="muted">五個 GitHub 測試清單，與正式頻道分開。選擇來源後自動試台；僅測試你有權播放的頻道，不使用代理。</p><div id="playlistProviders" class="playlist-providers"></div><label for="playlistQuery" class="muted playlist-label">搜尋頻道</label><input id="playlistQuery" type="search" placeholder="翡翠台、ViuTV、Astro AOD…" autocomplete="off"><p id="playlistStatus" class="muted" role="status" aria-live="polite">選擇清單開始測試。</p><div class="playlist-providers" id="playlistScanControls" hidden><button id="playlistAuto">▶ 自動試台</button><button id="playlistScanStop" disabled>■ 停止試台</button></div><p id="playlistScanStatus" class="muted" role="status" hidden></p><div id="playlistResults"></div></section><h3 style="margin-top:23px">自行貼上 M3U8</h3><p class="muted">只貼你有權使用嘅公開 HLS 網址。不會上傳至伺服器。</p><div class="inputrow"><input id="url" type="url" placeholder="https://example.com/live.m3u8" aria-label="HLS URL"><button id="custom">測試</button></div></aside></div></main><dialog id='guide'><div class='row'><strong id='guideTitle'>節目列表</strong><button id='guideClose'>關閉</button></div><p class='muted' id='guideStatus'></p><div id='guideRows'></div><button id='guideRefresh'>更新節目表</button><div id='guideLinks' class='controls'></div></dialog>
 <script>
 const sources=[
   {
@@ -124,26 +124,6 @@ const sources=[
     "name": "Astro 欢喜台",
     "detail": "YueChan · 未實測",
     "url": "https://cdn3.indevs.in/stream/live/hxt/"
-  },
-  {
-    "name": "Astro AOD · Test 01 (HTTPS)",
-    "detail": "未驗證 · 163189",
-    "url": "https://o11.163189.xyz/stream/live/aod/"
-  },
-  {
-    "name": "Astro AOD · Test 02 (HTTP)",
-    "detail": "未驗證 · HTTP 可能被瀏覽器阻擋",
-    "url": "http://172.96.140.34:9138/stream/live/c20419.m3u8"
-  },
-  {
-    "name": "Astro AOD · Test 03 (HTTP)",
-    "detail": "未驗證 · HTTP 可能被瀏覽器阻擋",
-    "url": "http://50.7.161.82:8277/streams/d/aod_pye/playlist.m3u8"
-  },
-  {
-    "name": "Astro AOD · Test 04 (HTTP)",
-    "detail": "未驗證 · HTTP 可能被瀏覽器阻擋",
-    "url": "http://php.jdshipin.com/TVOD/iptv.php?id=aod"
   }
 ];
 const video=document.getElementById('video'),logbox=document.getElementById('log'),state=document.getElementById('state'),detail=document.getElementById('detail'),wait=document.getElementById('waiting');
@@ -158,7 +138,7 @@ function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q
 let playlistAutoProbe=null;
 function fail(message){clearTimeout(timer);timer=null;recovering=false;wanted=false;blocked=true;const old=hls;hls=null;if(old){try{old.destroy()}catch{}}status('錯誤',message);log(message);if(playlistAutoProbe?.run===attempt)playlistAutoProbe.failed(message);}
 function scheduleRecovery(run,reason,code=0){if(run!==attempt||timer||blocked||!wanted)return;if(playlistAutoProbe?.run===run){fail('試台失敗：'+reason+(code?' / HTTP '+code:''));return;}if([401,403,451].includes(Number(code))){fail('來源限制（HTTP '+code+'），停止自動重試。');return;}if(retryCount>=MAX_RETRIES){if(index===1&&activeUrl===sources[1].url&&document.getElementById('auto').checked){index=2;draw();load(sources[2].url,sources[2].name);log('已切換現有 TVB Plus 後備來源');return;}fail('串流仍未恢復，請手動重試。');return;}retryCount++;recovering=true;stableSince=0;const delay=retryCount*2000;status('重連中','正在恢復直播');log('Recovery '+retryCount+'/'+MAX_RETRIES+': '+reason);timer=setTimeout(()=>{timer=null;if(run===attempt&&wanted&&!blocked)load(activeUrl,activeName,true);},delay);}
-const cats=['香港','香港','香港','體育','香港','電影','大馬','大馬','大馬','大馬','大馬','大馬','大馬','大馬'];let filter='全部';function drawFilters(){const el=document.getElementById('filters');el.replaceChildren();for(const c of ['全部','香港','體育','電影','大馬']){const b=document.createElement('button');b.className='filter'+(filter===c?' active':'');b.textContent=c;b.onclick=()=>{filter=c;draw()};el.append(b)}}function draw(){drawFilters();document.getElementById('sources').innerHTML='';sources.forEach((s,i)=>{if(i===2)return;if(filter!=='全部'&&cats[i]!==filter)return;const b=document.createElement('button');b.className='source'+((index===i||(i===1&&index===2))?' active':'');const r=document.createElement('div');r.className='row';const title=document.createElement('strong');title.textContent=s.name;const dot=document.createElement('span');dot.className='dot';dot.textContent=(index===i||(i===1&&index===2))?'● SELECTED':'';r.append(title,dot);const small=document.createElement('small');small.textContent=s.detail;b.append(r);b.onclick=()=>{index=i;draw();load(s.url,s.name)};document.getElementById('sources').append(b)})}
+const cats=['香港','香港','香港','體育','香港','電影','大馬','大馬','大馬','大馬'];let filter='全部';function drawFilters(){const el=document.getElementById('filters');el.replaceChildren();for(const c of ['全部','香港','體育','電影','大馬']){const b=document.createElement('button');b.className='filter'+(filter===c?' active':'');b.textContent=c;b.onclick=()=>{filter=c;draw()};el.append(b)}}function draw(){drawFilters();document.getElementById('sources').innerHTML='';sources.forEach((s,i)=>{if(i===2)return;if(filter!=='全部'&&cats[i]!==filter)return;const b=document.createElement('button');b.className='source'+((index===i||(i===1&&index===2))?' active':'');const r=document.createElement('div');r.className='row';const title=document.createElement('strong');title.textContent=s.name;const dot=document.createElement('span');dot.className='dot';dot.textContent=(index===i||(i===1&&index===2))?'● SELECTED':'';r.append(title,dot);const small=document.createElement('small');small.textContent=s.detail;b.append(r);b.onclick=()=>{index=i;draw();load(s.url,s.name)};document.getElementById('sources').append(b)})}
 function isAodCantonese(track){
  const language=String(track.lang||track.language||track.attrs?.LANGUAGE||'').trim().toLowerCase().replace(/_/g,'-');
  const label=String(track.name||track.label||track.attrs?.NAME||'');
@@ -205,10 +185,11 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
 <script>
 (()=>{
  const providers=[
-  {name:'游魂直播源',url:'https://www.iyouhun.com/tv/zb'},
-  {name:'香港 EPG',url:'https://epg.pw/test_channels_hong_kong.m3u'},
-  {name:'大馬 EPG',url:'https://epg.pw/test_channels_malaysia.m3u'},
-  {name:'ZBDS IPv4',url:'https://live.zbds.top/tv/iptv4.m3u'}
+  {name:'IHKHK · 香港',url:'https://raw.githubusercontent.com/IHKHK/hk-iptv/main/hk_live.m3u'},
+  {name:'Judy · 港澳合集',url:'https://raw.githubusercontent.com/judy-gotv/iptv/main/smart.m3u'},
+  {name:'1996TV · 多音軌',url:'https://raw.githubusercontent.com/1996TV/iptv/main/gdyd.m3u'},
+  {name:'ZYQ · FFprobe',url:'https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv-ffprobe-only.m3u'},
+  {name:'Streamline · 香港',url:'https://raw.githubusercontent.com/streamline-iptv/iptv-playlists/dist/countries/hk.m3u'}
  ];
  const buttons=document.getElementById('playlistProviders'),results=document.getElementById('playlistResults'),statusEl=document.getElementById('playlistStatus'),query=document.getElementById('playlistQuery');
  const target=/(?:翡翠|明珠|無綫|无线|無線|tvb|viu\s*tv|(?:astro\s*)?aod\b|(?:astro\s*)?aec\b|星河|天映|香港|澳視|澳视|澳門|澳门|cantonese|廣東話|广东话|粵語|粤语|港台|rthk|鳳凰|凤凰|tdm|jade|pearl)/i;
@@ -216,7 +197,7 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
  const autoBtn=document.getElementById('playlistAuto'),stopBtn=document.getElementById('playlistScanStop'),scanStatus=document.getElementById('playlistScanStatus'),scanControls=document.getElementById('playlistScanControls');
  const MAX_SCAN=8,PROBE_MS=12000;
  let scan=null,scanTimeout=null,scanVerify=null;
- let selectedItem=null,manualRun=null;
+ let selectedItem=null;
  const itemStates=new Map();
  function itemKey(item){return item.name+'|'+item.url;}
  function paintPlaylistStates(reveal=false){
@@ -227,7 +208,7 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
    b.classList.toggle('active',active);
    b.dataset.state=st;
    b.setAttribute('aria-pressed',String(active));
-   b.querySelector('.playlist-state').textContent=({testing:'● 測試中',playing:'▶ 播放中',failed:'× 失敗',selected:'● 已選擇',stopped:'已停止',idle:''})[st]||'';
+   b.querySelector('.playlist-state').textContent=b.disabled?'不相容':({testing:'● 測試中',playing:'▶ 播放中',failed:'× 失敗',selected:'● 已選擇',stopped:'已停止',idle:'待測試'})[st]||'';
    if(reveal&&active){
     const outer=results.getBoundingClientRect(),inner=b.getBoundingClientRect();
     if(inner.bottom>outer.bottom)results.scrollTop+=inner.bottom-outer.bottom+8;
@@ -248,9 +229,9 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
  }
  function matching(){const q=query.value.trim().toLowerCase();return items.filter(x=>q?x.name.toLowerCase().includes(q):target.test(x.name));}
  function startScan(fromItem=null){
-  if(!loaded||current?.name!=='大馬 EPG')return;
+  if(!loaded||!current)return;
   endScan('',true);
-  let candidates=matching().filter(x=>x.https&&!x.flv);
+  let candidates=matching().filter(compatible);
   if(fromItem){const at=candidates.indexOf(fromItem);if(at>=0)candidates=candidates.slice(at);}
   const seen=new Set();candidates=candidates.filter(x=>{if(seen.has(x.url))return false;seen.add(x.url);return true;}).slice(0,MAX_SCAN);
   if(!candidates.length){sayScan('沒有相容 HTTPS 候選，已停止。');return;}
@@ -287,11 +268,11 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
  document.addEventListener('click',e=>{if(e.target.closest('#sources button,#custom,#next,#retry,#stop,#play')){if(scan){markItem(selectedItem,'stopped');endScan('已取消自動試台。',false);}if(e.target.closest('#sources button,#custom,#next,#stop')){selectedItem=null;paintPlaylistStates();}}},true);
 
  function parse(text,base){
-  const rows=[];let pending='';const seen=new Set();
-  function add(name,value){
+  const rows=[];let pending='',restricted=false;const seen=new Set();
+  function add(name,value,restricted=false){
    if(!name||!value||value.length>4096||rows.length>=20000)return;
    try{const u=new URL(value,base);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return;
-    const key=name+'|'+u.href;if(seen.has(key))return;seen.add(key);rows.push({name:name.slice(0,180),url:u.href,https:u.protocol==='https:',flv:/\.flv(?:[?#]|$)/i.test(u.href)});
+    const key=name+'|'+u.href;if(seen.has(key))return;seen.add(key);rows.push({name:name.slice(0,180),url:u.href,https:u.protocol==='https:',restricted:restricted||/geo[ -]?block|geo[ -]?restrict|地區限制|地区限制|地域限制|\[drm\]/i.test(name),flv:/\.flv(?:[?#]|$)/i.test(u.href)});
    }catch{}
   }
   for(const raw of text.split(/\r?\n/)){
@@ -299,27 +280,28 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
    if(!line)continue;
    if(/^#EXTINF:/i.test(line)){
     const match=line.match(/,(?=(?:[^"]*"[^"]*")*[^"]*$)(.*)$/);
-    pending=match?match[1].trim():'';continue;
+    pending=match?match[1].trim():'';restricted=/geo[ -]?block|geo[ -]?restrict|地區限制|地区限制|地域限制|\[drm\]/i.test(line);continue;
    }
    if(line.startsWith('#'))continue;
-   if(pending){if(/^(?:https?:\/\/|\/|\.\/|\.\.\/)/i.test(line))add(pending,line);pending='';continue;}
+   if(pending){if(/^(?:https?:\/\/|\/|\.\/|\.\.\/)/i.test(line))add(pending,line,restricted);pending='';restricted=false;continue;}
    const m=line.match(/^([^,]+),\s*(https?:\/\/\S+)$/i);if(m)add(m[1].trim(),m[2]);
   }
   return rows;
  }
+ function compatible(x){return x.https&&!x.flv&&!x.restricted;}
  function render(){
   results.replaceChildren();if(!loaded)return;
   const q=query.value.trim().toLowerCase();
   const matches=matching();
-  const sorted=matches.slice().sort((a,b)=>Number(b.https&&!b.flv)-Number(a.https&&!a.flv));
+  const sorted=matches.slice().sort((a,b)=>Number(compatible(b))-Number(compatible(a)));
   statusEl.textContent=current.name+'：'+items.length+' 個清單項目，'+matches.length+' 個符合搜尋；'+Math.min(80,matches.length)+' 個顯示。未驗證播放及授權。';
   if(!matches.length){statusEl.textContent+=' 未找到，已停止。可手動搜尋其他名稱。';return;}
   for(const item of sorted.slice(0,80)){
    const b=document.createElement('button'),name=document.createElement('strong'),note=document.createElement('small'),row=document.createElement('span'),tag=document.createElement('span');
    b.className='source';b.dataset.key=itemKey(item);row.className='playlist-row';tag.className='playlist-state';row.append(name,tag);
-   name.textContent=item.name;note.textContent=item.flv?'FLV：現有播放器不支援':!item.https?'HTTP：HTTPS 頁面可能封鎖，停止測試':'HTTPS · 待測試';
-   b.append(row,note);b.disabled=!item.https||item.flv;
-   b.onclick=()=>{if(current?.name==='大馬 EPG'){startScan(item);document.getElementById('screen').scrollIntoView({block:'start',behavior:'instant'});return;}endScan('',true);chooseItem(item);index=-1;draw();const aod=/(?:\baod\b|astro\s*aod)/i.test(item.name);load(item.url,aod?'Astro AOD · '+item.name:item.name);paintPlaylistStates(true);document.getElementById('screen').scrollIntoView({block:'start',behavior:'instant'});};
+   name.textContent=item.name;note.textContent=item.restricted?'標示地區限制或 DRM：不測試':item.flv?'FLV：現有播放器不支援':!item.https?'HTTP：HTTPS 頁面可能封鎖，停止測試':'HTTPS · 待測試';
+   b.append(row,note);b.disabled=!compatible(item);
+   b.onclick=()=>{startScan(item);document.getElementById('screen')?.scrollIntoView({block:'start',behavior:'instant'});};
    results.append(b);
   }
   paintPlaylistStates();
@@ -329,7 +311,7 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
   controller?.abort();const seq=++sequence;controller=new AbortController();const signal=controller.signal;
   current=p;items=[];itemStates.clear();selectedItem=null;loaded=false;results.replaceChildren();statusEl.textContent='正在載入 '+p.name+'（只試一次）…';
   for(const b of buttons.children){const active=b.dataset.name===p.name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}
-  const timeout=setTimeout(()=>controller?.abort(),12000);
+  const requestController=controller;const timeout=setTimeout(()=>requestController.abort(),12000);
   try{
    const response=await fetch(p.url,{signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
    if(!response.ok)throw Error('HTTP '+response.status);
@@ -341,7 +323,7 @@ document.getElementById('pip').onclick=async()=>{try{if(document.pictureInPictur
    if(/^\s*(?:<!doctype html|<html)/i.test(content))throw Error('回傳 HTML，並非清單');
    items=parse(content,response.url||p.url);
    if(!items.length)throw Error('未找到可解析的頻道');
-   loaded=true;render();if(p.name==='大馬 EPG'){scanControls.hidden=false;startScan();}
+   loaded=true;render();scanControls.hidden=false;startScan();
   }catch(e){
    if(seq!==sequence)return;
    statusEl.textContent=p.name+'：'+(signal.aborted?'載入逾時':e instanceof TypeError?'網絡或 CORS 限制':e.message)+'。已停止，不會自動重試。';
