@@ -20,7 +20,7 @@ Sources are not verified live in Malaysia, and their rights to re-stream are not
 
 ## Technology
 
-Static HTML + hls.js. Provides source selection, playback, status, errors, reload, fullscreen, and custom URL entry.
+Static HTML + hls.js. Provides source selection, playback, status, errors, reload, and fullscreen.
 ## Three independent versions
 
 | Version | Folder | Entry |
