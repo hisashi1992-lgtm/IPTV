@@ -34,3 +34,5 @@ The F1 version is an independent static page. It uses a 50/50 TV and race dashbo
 ## Main source maintenance
 
 See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream repositories and the channel replacement policy.
+
+The mobile Web App also lists selected broadcaster-operated live pages as clearly marked external links. They open separately and do not enter the embedded player or its next-channel cycle. Availability depends on broadcaster restrictions.
