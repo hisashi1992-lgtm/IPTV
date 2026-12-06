@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
   });
   root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(BG);root.setPadding(dp(16),dp(12),dp(16),dp(12));setContentView(root);
   root.setOnApplyWindowInsetsListener((v,insets)->{int p=fullscreen||inPip?0:dp(16);root.setPadding(insets.getSystemWindowInsetLeft()+p,insets.getSystemWindowInsetTop()+(p==0?0:dp(12)),insets.getSystemWindowInsetRight()+p,insets.getSystemWindowInsetBottom()+(p==0?0:dp(12)));return insets;});
-  heading=label("IPTV  /  NATIVE",20,TEXT);heading.setTypeface(null,Typeface.BOLD);add(root,heading,-1,-2,12);
+  heading=label("IPTV  /  MULTI-FORMAT",20,TEXT);heading.setTypeface(null,Typeface.BOLD);add(root,heading,-1,-2,12);
   body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
   video=new PlayerView(this);video.setPlayer(player);video.setUseController(true);video.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);video.setBackgroundColor(Color.BLACK);body.addView(video,new LinearLayout.LayoutParams(-1,dp(220)));
   status=label("選擇頻道",13,MUTED);add(body,status,-1,-2,8);

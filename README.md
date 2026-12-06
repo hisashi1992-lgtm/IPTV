@@ -35,6 +35,6 @@ The F1 version is an independent static page. It uses a 50/50 TV and race dashbo
 
 See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream repositories and the channel replacement policy.
 
-## Android Native
+## IPTV Multi-Format (Android)
 
 [Android source and build instructions](./android/README.md) · [APK build workflow](https://github.com/hisashi1992-lgtm/IPTV/actions/workflows/iptv-native.yml). Independent from the web app.
