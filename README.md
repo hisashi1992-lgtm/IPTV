@@ -30,3 +30,7 @@ Static HTML + hls.js. Provides source selection, playback, status, errors, reloa
 | F1 Race Centre | `f1/` | [Split view](./f1/index.html) |
 
 The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required.
+
+## Main source maintenance
+
+See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream repositories and the channel replacement policy.
