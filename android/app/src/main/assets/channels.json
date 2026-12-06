@@ -1,0 +1,78 @@
+[
+  {
+    "name": "翡翠台",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/tvb/fct/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "TVB Plus",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/tvb/tvbp/",
+        "mime": "application/x-mpegURL"
+      },
+      {
+        "url": "https://10.fast.hidns.vip/163189/tvbp/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "緯來體育",
+    "streams": [
+      {
+        "url": "https://hlsz.yjjcfw.com/live/vl.m3u8?expire=1786948372&sign=2e4a56b89fe644db147552011f972714",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "TVB星河",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/live/tvbxh/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "天映频道",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/live/typd/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "Astro AEC",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/live/aec/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "Astro 爱奇艺",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/live/iqiyi/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "name": "Astro 欢喜台",
+    "streams": [
+      {
+        "url": "https://cdn3.indevs.in/stream/live/hxt/",
+        "mime": "application/x-mpegURL"
+      }
+    ]
+  }
+]
