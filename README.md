@@ -38,4 +38,4 @@ See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream reposito
 
 ## IPTV Multi-Format (Web)
 
-[Live preview](https://hisashi1992-lgtm.github.io/IPTV/multi-format/). Independent copy of the Web App with HLS.js, MPEGTS.js and Shaka Player; automatically chooses the player based on the stream format. HTTPS, CORS and codec requirements still apply. Seven previously requested Taiwan candidates remain listed with explicit HTTP/RTMP limitations, not verified playback. No proxy or website redirects. Android source is retained as legacy in `android/`; its APK workflow has been retired.
+[Live preview](https://hisashi1992-lgtm.github.io/IPTV/multi-format/). Independent copy of the Web App with HLS.js, MPEGTS.js and Shaka Player; automatically chooses the player based on the stream format. HTTPS, CORS and codec requirements still apply. Seven previously requested Taiwan candidates remain listed with explicit HTTP/RTMP limitations, not verified playback. No proxy or website redirects. Android source and APK workflow have been removed; the project is web-only.
