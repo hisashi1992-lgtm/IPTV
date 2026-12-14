@@ -288,93 +288,9 @@ const sources=[
     "test": true
   },
   {
-    "name": "HOY TV",
-    "url": "https://hoytv-live-stream.hoy.tv/ch78/index-fhd.m3u8",
-    "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
     "name": "RTHK TV 31",
     "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
     "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "RTHK TV 32",
-    "url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
-    "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "KIX",
-    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=9901",
-    "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "NewsWorld",
-    "url": "https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",
-    "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Pet Club TV",
-    "url": "https://petclub-samsungaus.amagi.tv/playlist.m3u8",
-    "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Beautiful Life TV",
-    "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "CGNTV Chinese",
-    "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Good 2",
-    "url": "https://live.streamingfast.net/osmflivech2.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Good TV",
-    "url": "https://live.streamingfast.net/osmflivech1.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Hakka TV",
-    "url": "https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "Taiwan Indigenous TV",
-    "url": "https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
-    "test": true,
-    "provider": "Nexonic"
-  },
-  {
-    "name": "WXTV",
-    "url": "https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8",
-    "detail": "Nexonic · 台灣 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
     "test": true,
     "provider": "Nexonic"
   }
@@ -400,10 +316,10 @@ function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q
 
 function fail(message){stopOther();clearTimeout(timer);timer=null;recovering=false;wanted=false;blocked=true;const old=hls;hls=null;if(old){try{old.destroy()}catch{}}status('錯誤',message);log(message);}
 function scheduleRecovery(run,reason,code=0){if(run!==attempt||timer||blocked||!wanted)return;if([401,403,451].includes(Number(code))){fail('來源限制（HTTP '+code+'），停止自動重試。');return;}if(retryCount>=MAX_RETRIES){if(index===1&&activeUrl===sources[1].url&&document.getElementById('auto').checked){index=2;draw();load(sources[2].url,sources[2].name);log('已切換現有 TVB Plus 後備來源');return;}fail('串流仍未恢復，請手動重試。');return;}retryCount++;recovering=true;stableSince=0;const delay=retryCount*2000;status('重連中','正在恢復直播');log('Recovery '+retryCount+'/'+MAX_RETRIES+': '+reason);timer=setTimeout(()=>{timer=null;if(run===attempt&&wanted&&!blocked)load(activeUrl,activeName,true);},delay);}
-const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 體育","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂"];cats.push(...["Nexonic · 香港","Nexonic · 香港","Nexonic · 香港","Nexonic · 香港","Nexonic · 香港","Nexonic · 香港","Nexonic · 台灣","Nexonic · 台灣","Nexonic · 台灣","Nexonic · 台灣","Nexonic · 台灣","Nexonic · 台灣","Nexonic · 台灣"]);let filter='全部',channelQuery='';
+const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 體育","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂"];cats.push(...["Nexonic · 香港"]);let filter='全部',channelQuery='';
 const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"],["BRICS","#356aa4"],["NHK","#356aa4"],["SKY","#356aa4"],["CGTN","#356aa4"],["beIN","#ad5635"],["SBS","#73539e"],["K MOV","#73539e"],["LG FILM","#73539e"],["THRILLER","#73539e"],["CRIME","#73539e"],["MONSTER","#73539e"]];
-channelMarks.push(...[["HOY","#147a58"],["RTHK31","#147a58"],["RTHK32","#147a58"],["KIX","#147a58"],["NEWS","#147a58"],["PET","#147a58"],["BLTV","#356aa4"],["CGN","#356aa4"],["GOOD2","#356aa4"],["GOOD","#356aa4"],["客家","#356aa4"],["原視","#356aa4"],["WXTV","#356aa4"]]);
-const channelOrder=[0,1,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32];
+channelMarks.push(...[["RTHK31","#147a58"]]);
+const channelOrder=[0,1,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const channelNodes=new Map(),groupNodes=new Map(),filterNodes=new Map();
 let emptyNode;
 function drawFilters(){const el=document.getElementById('filters');for(const c of ['全部','香港','體育','電影','大馬','YueChan 測試','Nexonic']){let b=filterNodes.get(c);if(!b){b=document.createElement('button');b.textContent=c;b.onclick=()=>{filter=c;draw()};filterNodes.set(c,b);el.append(b)}b.className='filter'+(filter===c?' active':'');b.setAttribute('aria-pressed',String(filter===c))}}
