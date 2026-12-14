@@ -293,6 +293,27 @@ const sources=[
     "detail": "Nexonic · 香港 · 測試 · 未實測，第三方嵌入權限及大馬可用性未確認",
     "test": true,
     "provider": "Nexonic"
+  },
+  {
+    "name": "廣東電視美洲台",
+    "url": "https://h5cul1yar48um3t.wcetv.com/hls/gdtv.m3u8",
+    "detail": "Nexonic · 粵語候選 · Guangdong TV America · 未實測，音軌及第三方嵌入權限與大馬可用性未確認",
+    "test": true,
+    "provider": "Nexonic"
+  },
+  {
+    "name": "廣州電視台",
+    "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
+    "detail": "Nexonic · 粵語候選 · Guangzhou TV · 未實測，音軌及第三方嵌入權限與大馬可用性未確認",
+    "test": true,
+    "provider": "Nexonic"
+  },
+  {
+    "name": "東莞新聞綜合台",
+    "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
+    "detail": "Nexonic · 粵語候選 · Dongguan Comprehensive News Channel · 未實測，音軌及第三方嵌入權限與大馬可用性未確認",
+    "test": true,
+    "provider": "Nexonic"
   }
 ];
 const video=document.getElementById('video'),logbox=document.getElementById('log'),state=document.getElementById('state'),detail=document.getElementById('detail'),wait=document.getElementById('waiting');
@@ -316,10 +337,10 @@ function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q
 
 function fail(message){stopOther();clearTimeout(timer);timer=null;recovering=false;wanted=false;blocked=true;const old=hls;hls=null;if(old){try{old.destroy()}catch{}}status('錯誤',message);log(message);}
 function scheduleRecovery(run,reason,code=0){if(run!==attempt||timer||blocked||!wanted)return;if([401,403,451].includes(Number(code))){fail('來源限制（HTTP '+code+'），停止自動重試。');return;}if(retryCount>=MAX_RETRIES){if(index===1&&activeUrl===sources[1].url&&document.getElementById('auto').checked){index=2;draw();load(sources[2].url,sources[2].name);log('已切換現有 TVB Plus 後備來源');return;}fail('串流仍未恢復，請手動重試。');return;}retryCount++;recovering=true;stableSince=0;const delay=retryCount*2000;status('重連中','正在恢復直播');log('Recovery '+retryCount+'/'+MAX_RETRIES+': '+reason);timer=setTimeout(()=>{timer=null;if(run===attempt&&wanted&&!blocked)load(activeUrl,activeName,true);},delay);}
-const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 體育","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂"];cats.push(...["Nexonic · 香港"]);let filter='全部',channelQuery='';
+const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 新聞","測試 · 體育","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂","測試 · 電影及娛樂"];cats.push(...["Nexonic · 香港","Nexonic · 粵語候選","Nexonic · 粵語候選","Nexonic · 粵語候選"]);let filter='全部',channelQuery='';
 const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"],["BRICS","#356aa4"],["NHK","#356aa4"],["SKY","#356aa4"],["CGTN","#356aa4"],["beIN","#ad5635"],["SBS","#73539e"],["K MOV","#73539e"],["LG FILM","#73539e"],["THRILLER","#73539e"],["CRIME","#73539e"],["MONSTER","#73539e"]];
-channelMarks.push(...[["RTHK31","#147a58"]]);
-const channelOrder=[0,1,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+channelMarks.push(...[["RTHK31","#147a58"],["廣東","#147a58"],["廣州","#147a58"],["東莞","#147a58"]]);
+const channelOrder=[0,1,4,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
 const channelNodes=new Map(),groupNodes=new Map(),filterNodes=new Map();
 let emptyNode;
 function drawFilters(){const el=document.getElementById('filters');for(const c of ['全部','香港','體育','電影','大馬','YueChan 測試','Nexonic']){let b=filterNodes.get(c);if(!b){b=document.createElement('button');b.textContent=c;b.onclick=()=>{filter=c;draw()};filterNodes.set(c,b);el.append(b)}b.className='filter'+(filter===c?' active':'');b.setAttribute('aria-pressed',String(filter===c))}}
