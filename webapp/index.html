@@ -70,6 +70,23 @@
  .player-info>.controls button,.player-info>.controls #full{height:48px;min-height:48px}
 }
 .rail-footer .settings-symbol{font-size:28px;line-height:30px;flex:none}
+
+/* Sidebar motion: animate the shell only, never scale its contents. */
+.side,.layout.expanded .side{transition:width 260ms cubic-bezier(.22,.8,.25,1),flex-basis 260ms cubic-bezier(.22,.8,.25,1),box-shadow 260ms ease}
+.rail-header,.layout.expanded .rail-header{justify-content:flex-start;padding-left:7px}
+.rail-header button{flex:0 0 40px}
+.rail-search,.layout.expanded .rail-search{justify-content:flex-start}
+.rail-search button,.layout.expanded .rail-search button{width:54px;min-width:54px;flex:0 0 54px}
+.rail-footer button,.layout.expanded .rail-footer button{justify-content:flex-start;padding-left:12px}
+.rail-title,.source-label,.settings-label,.group-label,.search-input{white-space:nowrap}
+.layout.expanded .rail-title,.layout.expanded .source-label,.layout.expanded .settings-label,.layout.expanded .group-label,.layout.expanded .search-input,.layout.expanded #filters{animation:sidebar-label-in 180ms ease-out 60ms both}
+@keyframes sidebar-label-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:760px){
+ .layout .side,.layout.expanded .side{position:absolute;z-index:30;left:0;top:0;bottom:0}
+ .layout .player,.layout.expanded .player{margin-left:96px}
+}
+@media(max-width:700px) and (orientation:portrait){.layout .player,.layout.expanded .player{margin-left:94px}}
+@media(prefers-reduced-motion:reduce){.side,.layout.expanded .side{transition:none!important}.layout.expanded .rail-title,.layout.expanded .source-label,.layout.expanded .settings-label,.layout.expanded .group-label,.layout.expanded .search-input,.layout.expanded #filters{animation:none!important}}
 </style></head><body><main class="shell"><div class="layout" id="iptvLayout">
 <aside class="panel side" aria-label="頻道"><div class="rail-header"><button id="railToggle" aria-label="展開頻道選單" aria-expanded="false" title="展開／收合"><img class="app-icon" src="icon.svg" width="38" height="38" alt="IPTV"></button><span class="rail-title">IPTV</span></div>
 <div class="rail-search"><button id="searchToggle" aria-label="搜尋頻道" title="搜尋頻道">⌕</button><input id="channelSearch" class="search-input" type="search" placeholder="搜尋頻道" aria-label="搜尋頻道"></div>
