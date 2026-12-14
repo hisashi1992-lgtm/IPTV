@@ -220,11 +220,6 @@ const sources=[
     "name": "Astro 欢喜台",
     "detail": "YueChan · 未實測",
     "url": "https://cdn3.indevs.in/stream/live/hxt/"
-  },
-  {
-    "name": "八度空間 8TV",
-    "detail": "Tonton CMAF HLS · weareblahs/freeview · 馬來西亞 · 未實測；尊重來源存取限制",
-    "url": "https://tonton-live-ssai.akamaized.net/live/a884c33b-6b11-4433-8bf9-a8899939e224/cmaf.isml/.m3u8"
   }
 ];
 const video=document.getElementById('video'),logbox=document.getElementById('log'),state=document.getElementById('state'),detail=document.getElementById('detail'),wait=document.getElementById('waiting');
@@ -248,9 +243,9 @@ function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q
 
 function fail(message){stopOther();clearTimeout(timer);timer=null;recovering=false;wanted=false;blocked=true;const old=hls;hls=null;if(old){try{old.destroy()}catch{}}status('錯誤',message);log(message);}
 function scheduleRecovery(run,reason,code=0){if(run!==attempt||timer||blocked||!wanted)return;if([401,403,451].includes(Number(code))){fail('來源限制（HTTP '+code+'），停止自動重試。');return;}if(retryCount>=MAX_RETRIES){if(index===1&&activeUrl===sources[1].url&&document.getElementById('auto').checked){index=2;draw();load(sources[2].url,sources[2].name);log('已切換現有 TVB Plus 後備來源');return;}fail('串流仍未恢復，請手動重試。');return;}retryCount++;recovering=true;stableSince=0;const delay=retryCount*2000;status('重連中','正在恢復直播');log('Recovery '+retryCount+'/'+MAX_RETRIES+': '+reason);timer=setTimeout(()=>{timer=null;if(run===attempt&&wanted&&!blocked)load(activeUrl,activeName,true);},delay);}
-const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","大馬"];let filter='全部',channelQuery='';
-const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"],["8TV","#c52b68"]];
-const channelOrder=[0,1,4,3,5,6,7,8,9];
+const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬"];let filter='全部',channelQuery='';
+const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"]];
+const channelOrder=[0,1,4,3,5,6,7,8];
 const channelNodes=new Map(),groupNodes=new Map(),filterNodes=new Map();
 let emptyNode;
 function drawFilters(){const el=document.getElementById('filters');for(const c of ['全部','香港','體育','電影','大馬']){let b=filterNodes.get(c);if(!b){b=document.createElement('button');b.textContent=c;b.onclick=()=>{filter=c;draw()};filterNodes.set(c,b);el.append(b)}b.className='filter'+(filter===c?' active':'');b.setAttribute('aria-pressed',String(filter===c))}}
