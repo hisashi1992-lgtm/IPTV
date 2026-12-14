@@ -105,7 +105,67 @@
 #filters .filter{flex:0 0 auto;white-space:nowrap}
 .layout.expanded #filters{height:38px;opacity:1;visibility:visible;transition:height 260ms cubic-bezier(.22,.8,.25,1),opacity 180ms ease 60ms,visibility 0s}
 @media(prefers-reduced-motion:reduce){.source,.group-label,#filters,.rail-title,.source-label,.settings-label,.search-input{transition:none!important;animation:none!important}}
-</style></head><body><main class="shell"><div class="layout" id="iptvLayout">
+</style>
+<style id="channel-effect-1">
+/* EFFECT 1: Vibrant badge color and soft glass depth. */
+.channel-mark{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:var(--mark,#426d84);
+ background-image:linear-gradient(160deg,#ffffff40 0%,#ffffff12 34%,#00000008 58%,#00000032 100%);
+ background-image:linear-gradient(155deg,color-mix(in srgb,var(--mark,#426d84) 74%,#fff 26%) 0%,var(--mark,#426d84) 48%,color-mix(in srgb,var(--mark,#426d84) 78%,#000 22%) 100%);
+ color:#fff;font-weight:800;letter-spacing:.15px;
+ border-radius:9px;
+ border:1px solid #ffffff24;
+ text-shadow:0 1px 2px #0005;
+ box-shadow:inset 0 1px 0 #ffffff42,inset 0 -3px 6px #0003,0 2px 5px #0004;
+}
+.channel-mark::after{
+ content:"";position:absolute;inset:1px 2px auto;height:42%;border-radius:7px 7px 3px 3px;
+ background:linear-gradient(180deg,#ffffff1a,transparent);
+ pointer-events:none;z-index:-1;
+}
+</style>
+<style id="channel-effect-2">
+/* EFFECT 2: Responsive badge highlight. Keep geometry fixed. */
+.source .channel-mark{
+ transition:filter 180ms ease,box-shadow 180ms ease,transform 180ms ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .source:hover .channel-mark{
+  transform:translateY(-1px);
+  filter:saturate(1.14) brightness(1.08);
+  box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 6px #0003,0 3px 5px #0005;
+ }
+}
+.source.active .channel-mark{
+ filter:saturate(1.18) brightness(1.06);
+ box-shadow:inset 0 1px 0 #ffffff66,inset 0 -3px 6px #0003,0 0 0 1px #ffffff80,0 2px 6px color-mix(in srgb,var(--mark,#426d84) 48%,transparent);
+}
+@media(prefers-reduced-motion:reduce){
+ .source .channel-mark{transition:none!important;transform:none!important}
+}
+</style>
+<style id="channel-effect-3">
+/* EFFECT 3: Full-row glass treatment, independent of the badges. */
+.source{
+ transition:background-color 180ms ease,box-shadow 180ms ease;
+}
+.source.active{
+ background-color:#f1f1f4;
+ background-image:linear-gradient(160deg,#fff 0%,#f1f1f4 56%,#e2e4ea 100%);
+ box-shadow:inset 0 1px 0 #ffffffcc,inset 0 -1px 0 #00000012;
+}
+@media(hover:hover) and (pointer:fine){
+ .source:hover:not(.active){
+  background-color:#ffffff15;
+  box-shadow:inset 0 0 0 1px #ffffff0d;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .source{transition:none!important}
+}
+</style>
+</head><body><main class="shell"><div class="layout" id="iptvLayout">
 <aside class="panel side" aria-label="頻道"><div class="rail-header"><button id="railToggle" aria-label="展開頻道選單" aria-expanded="false" title="展開／收合"><img class="app-icon" src="icon.svg" width="38" height="38" alt="IPTV"></button><span class="rail-title">IPTV</span></div>
 <div class="rail-search"><button id="searchToggle" aria-label="搜尋頻道" title="搜尋頻道">⌕</button><input id="channelSearch" class="search-input" type="search" placeholder="搜尋頻道" aria-label="搜尋頻道"></div>
 <div class="rail-scroll"><div id="filters" class="controls"></div><div id="sources"></div></div>
