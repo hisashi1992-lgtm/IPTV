@@ -21,13 +21,12 @@ Sources are not verified live in Malaysia, and their rights to re-stream are not
 ## Technology
 
 Static HTML + hls.js. Provides source selection, playback, status, errors, reload, and fullscreen.
-## Four independent web versions
+## Three independent web versions
 
 | Version | Folder | Entry |
 |---|---|---|
 | Original web | root | [Web](./index.html) |
 | Web App | `webapp/` | [Web App](./webapp/index.html) |
-| IPTV Multi-Format | `multi-format/` | [Multi-Format Web](./multi-format/index.html) |
 | F1 Race Centre | `f1/` | [Split view](./f1/index.html) |
 
 The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required.
@@ -35,7 +34,3 @@ The F1 version is an independent static page. It uses a 50/50 TV and race dashbo
 ## Main source maintenance
 
 See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream repositories and the channel replacement policy.
-
-## IPTV Multi-Format (Web)
-
-[Live preview](https://hisashi1992-lgtm.github.io/IPTV/multi-format/). Independent copy of the Web App with HLS.js, MPEGTS.js and Shaka Player; automatically chooses the player based on the stream format. HTTPS, CORS and codec requirements still apply. Seven previously requested Taiwan candidates remain listed with explicit HTTP/RTMP limitations, not verified playback. No proxy or website redirects. Android source and APK workflow have been removed; the project is web-only.
