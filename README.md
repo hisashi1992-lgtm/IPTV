@@ -6,11 +6,11 @@ Three independent, browser-based web apps in one repository. No build step or AP
 
 | Version | Live preview | Source |
 | --- | --- | --- |
-| IPTV Original | [Open](https://hisashi1992-lgtm.github.io/IPTV/) | [index.html](./index.html) |
+| TVB Multi Line | [Open](https://hisashi1992-lgtm.github.io/IPTV/) | [index.html](./index.html) |
 | IPTV Web App | [Open](https://hisashi1992-lgtm.github.io/IPTV/webapp/) | [webapp/](./webapp/) |
 | F1 Race Centre | [Open](https://hisashi1992-lgtm.github.io/IPTV/f1/) | [f1/](./f1/) |
 
-- **Original:** standalone HLS television player.
+- **TVB Multi Line:** standalone HLS television player.
 - **Web App:** responsive television player with a web manifest, service worker, channel selection, fullscreen and playback controls.
 - **F1 Race Centre:** independent split-view dashboard with beIN SPORTS XTRA video, experimental SignalR timing, lap history and driver telemetry. Video and timing availability are not verified; a channel listing does not guarantee race coverage.
 
@@ -18,7 +18,7 @@ Three independent, browser-based web apps in one repository. No build step or AP
 
 ```text
 IPTV/
-├── index.html                Original player
+├── index.html                TVB Multi Line
 ├── webapp/
 │   ├── index.html            Main web app
 │   ├── icon.svg

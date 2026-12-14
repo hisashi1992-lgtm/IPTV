@@ -28,7 +28,7 @@ Scope: webapp/ only. Apple/macOS-inspired, not an official Apple design system.
 - Responsive: safe-area padding; wrapping control labels; landscape video stays edge-to-edge black; cinema and pocket modes preserve black media surfaces.
 
 ## Implementation
-The token definitions and final CSS layer are in index.html, following the previous styles. Existing HTML body and playback scripts are unchanged. This specification applies only to the Web App, not the Original player or F1 Race Centre. Standard video controls remain browser-native.
+The token definitions and final CSS layer are in index.html, following the previous styles. Existing HTML body and playback scripts are unchanged. This specification applies only to the Web App, not the TVB Multi Line player or F1 Race Centre. Standard video controls remain browser-native.
 
 ## Verification
 Source-level verification only: body and scripts unchanged. GitHub Pages deployment, mobile rendering, contrast measurements and streaming behavior still require browser/device testing.
