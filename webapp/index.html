@@ -220,6 +220,11 @@ const sources=[
     "name": "Astro 欢喜台",
     "detail": "YueChan · 未實測",
     "url": "https://cdn3.indevs.in/stream/live/hxt/"
+  },
+  {
+    "name": "八度空間 8TV",
+    "detail": "Tonton 公開直播候選 · FreemediaMY/FreewatchMY · 尚未實測",
+    "url": "https://tonton-live-switch-ssar.akamaized.net/stream-8tv/master.m3u8?bpkio_serviceid=6c0958d82a830a02e2fe99cb3eff9bcf"
   }
 ];
 const video=document.getElementById('video'),logbox=document.getElementById('log'),state=document.getElementById('state'),detail=document.getElementById('detail'),wait=document.getElementById('waiting');
@@ -243,15 +248,15 @@ function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q
 
 function fail(message){stopOther();clearTimeout(timer);timer=null;recovering=false;wanted=false;blocked=true;const old=hls;hls=null;if(old){try{old.destroy()}catch{}}status('錯誤',message);log(message);}
 function scheduleRecovery(run,reason,code=0){if(run!==attempt||timer||blocked||!wanted)return;if([401,403,451].includes(Number(code))){fail('來源限制（HTTP '+code+'），停止自動重試。');return;}if(retryCount>=MAX_RETRIES){if(index===1&&activeUrl===sources[1].url&&document.getElementById('auto').checked){index=2;draw();load(sources[2].url,sources[2].name);log('已切換現有 TVB Plus 後備來源');return;}fail('串流仍未恢復，請手動重試。');return;}retryCount++;recovering=true;stableSince=0;const delay=retryCount*2000;status('重連中','正在恢復直播');log('Recovery '+retryCount+'/'+MAX_RETRIES+': '+reason);timer=setTimeout(()=>{timer=null;if(run===attempt&&wanted&&!blocked)load(activeUrl,activeName,true);},delay);}
-const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬"];let filter='全部',channelQuery='';
-const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"]];
-const channelOrder=[0,1,4,3,5,6,7,8];
+const cats=["香港","香港","香港","體育","香港","電影","大馬","大馬","大馬","大馬"];let filter='全部',channelQuery='';
+const channelMarks=[["JADE","#147a58"],["tvb+","#174d8a"],["tvb+","#174d8a"],["緯來","#bf2634"],["星河","#725094"],["天映","#426d84"],["AEC","#0a737c"],["愛奇藝","#bd5a2e"],["歡喜","#385f84"],["8TV","#c52b68"]];
+const channelOrder=[0,1,4,3,5,6,7,8,9];
 const channelNodes=new Map(),groupNodes=new Map(),filterNodes=new Map();
 let emptyNode;
 function drawFilters(){const el=document.getElementById('filters');for(const c of ['全部','香港','體育','電影','大馬']){let b=filterNodes.get(c);if(!b){b=document.createElement('button');b.textContent=c;b.onclick=()=>{filter=c;draw()};filterNodes.set(c,b);el.append(b)}b.className='filter'+(filter===c?' active':'');b.setAttribute('aria-pressed',String(filter===c))}}
 function draw(){drawFilters();const el=document.getElementById('sources');if(!channelNodes.size){let last='';for(const i of channelOrder){const s=sources[i],cat=cats[i];if(last!==cat){last=cat;const label=document.createElement('div');label.className='group-label';label.textContent=cat;groupNodes.set(cat,label);el.append(label)}const b=document.createElement('button');b.className='source';b.title=s.detail||s.name;b.setAttribute('aria-label',s.name);const mark=document.createElement('span');mark.className='channel-mark';mark.textContent=channelMarks[i][0];mark.style.setProperty('--mark',channelMarks[i][1]);mark.setAttribute('aria-hidden','true');const title=document.createElement('span');title.className='source-label';title.textContent=s.name;b.append(mark,title);b.onclick=()=>{index=i;draw();load(s.url,s.name)};channelNodes.set(i,b);el.append(b)}emptyNode=document.createElement('div');emptyNode.className='empty';emptyNode.textContent='找不到頻道';emptyNode.hidden=true;el.append(emptyNode)}let count=0;const visibleGroups=new Set();for(const i of channelOrder){const b=channelNodes.get(i),s=sources[i],show=(filter==='全部'||cats[i]===filter)&&(!channelQuery||(s.name+' '+channelMarks[i][0]).toLowerCase().includes(channelQuery));const selected=index===i||(i===1&&index===2);b.hidden=!show;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));if(show){count++;visibleGroups.add(cats[i])}}for(const [cat,node] of groupNodes)node.hidden=!visibleGroups.has(cat);emptyNode.hidden=count>0;document.getElementById('regionLabel').textContent=cats[index]+'頻道'}
 async function load(url,name,retry=false){clearPlayer();const run=attempt;activeUrl=url;activeName=name;wanted=true;if(!retry){retryCount=0;stalls=0;logbox.textContent='';}mediaRecoveries=0;fragMbps=null;fragMs=null;levelCount=0;lastReport=0;document.getElementById('current').textContent=name==='翡翠台'?'翡翠台 TVB Jade':name;status('載入中','正在連接串流');log('Source: '+name);diagnostics();await otherCleanup;if(run!==attempt||blocked)return;
-const testSource=sources.find((s,i)=>i>=9&&s.url===url);
+const testSource=sources.find(s=>s.test===true&&s.url===url);
 if(testSource){status('載入中','正在識別測試串流格式');let format;try{format=await inspectTestStream(url,run)}catch(e){if(run!==attempt||blocked)return;if(e.code){fail('來源 HTTP '+e.code+'，無法播放。');return}log('Format probe failed: '+(e.name||'Error')+' · '+(e.message||'')+'; try ordinary HLS playback');format='hls';status('載入中','格式檢查未完成，嘗試一般 HLS 播放');}if(run!==attempt||blocked)return;log('Selected format: '+format);if(format==='html'||format==='unknown'){fail('來源未返回可識別直播格式。');return}if(format!=='hls'){await playAlternate(format,url,run);return}}
 if(location.protocol==='https:'&&url.startsWith('http:'))log('Warning: HTTP mixed-content');if(/\.flv(?:\?|$)/i.test(url)){fail('FLV 格式不受此播放器支援。');return;}
 if(window.Hls&&Hls.isSupported()){
