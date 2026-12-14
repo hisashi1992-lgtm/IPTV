@@ -1,36 +1,49 @@
 # IPTV
 
-Browser-based HLS player with a dedicated mobile web app and F1 Race Centre.
+Three independent, browser-based web apps in one repository. No build step or APK is required.
 
-## Preview
+## Open a player
 
-To publish: GitHub → Settings → Pages → Deploy from a branch → main / (root).
-Expected URL after successful GitHub Pages deployment: https://hisashi1992-lgtm.github.io/IPTV/
+| Version | Live preview | Source |
+| --- | --- | --- |
+| IPTV Original | [Open](https://hisashi1992-lgtm.github.io/IPTV/) | [index.html](./index.html) |
+| IPTV Web App | [Open](https://hisashi1992-lgtm.github.io/IPTV/webapp/) | [webapp/](./webapp/) |
+| F1 Race Centre | [Open](https://hisashi1992-lgtm.github.io/IPTV/f1/) | [f1/](./f1/) |
 
-GitHub Pages availability depends on repository settings and deployment status.
+- **Original:** standalone HLS television player.
+- **Web App:** responsive television player with a web manifest, service worker, channel selection, fullscreen and playback controls.
+- **F1 Race Centre:** independent split-view dashboard with beIN SPORTS XTRA video, experimental SignalR timing, lap history and driver telemetry. Video and timing availability are not verified; a channel listing does not guarantee race coverage.
 
-## GitHub source references
+## Repository layout
 
-- https://github.com/iptv-org/iptv/blob/master/streams/hk.m3u
-- https://github.com/alantang1977/iptvo/blob/main/IPTV.m3u
-- https://github.com/IHKHK/hk-iptv/blob/main/hk_live.m3u
-- https://github.com/s14685/tv/blob/main/iptvhk.txt
+```text
+IPTV/
+├── index.html                Original player
+├── webapp/
+│   ├── index.html            Main web app
+│   ├── icon.svg
+│   ├── icons/                Retained icon assets
+│   ├── manifest.webmanifest
+│   ├── sw.js
+│   └── UI-SPEC.md
+├── f1/
+│   ├── index.html            Race Centre
+│   └── assets/
+├── MAIN-SOURCES.md           Source maintenance policy
+└── README.md
+```
 
-Sources are not verified live in Malaysia, and their rights to re-stream are not established. Playback does not bypass CORS, authentication, geoblocking, or other access controls.
+Each version has its own entry point. Preserve these paths to avoid breaking existing bookmarks or installed web app shortcuts.
 
-## Technology
+## Maintenance
 
-Static HTML + hls.js. Provides source selection, playback, status, errors, reload, and fullscreen.
-## Three independent web versions
+- [Source policy and upstream references](./MAIN-SOURCES.md)
+- [Web App UI specification](./webapp/UI-SPEC.md)
 
-| Version | Folder | Entry |
-|---|---|---|
-| Original web | root | [Web](./index.html) |
-| Web App | `webapp/` | [Web App](./webapp/index.html) |
-| F1 Race Centre | `f1/` | [Split view](./f1/index.html) |
+Verify authorization, browser compatibility and availability in Malaysia before replacing a stream. Respect authentication, DRM, CORS and geographical restrictions. Do not automatically import whole playlists.
 
-The F1 version is an independent static page. It uses a 50/50 TV and race dashboard layout, with responsive stacking on narrow screens. Enter an authorized HTTPS HLS URL to play video. Experimental live timing and OpenF1 historical GPS replay are separate; live GPS is not implemented or verified. No build or APK is required.
+## Deployment
 
-## Main source maintenance
+GitHub Pages: Settings → Pages → Deploy from a branch → `main` → `/(root)`.
 
-See [MAIN-SOURCES.md](./MAIN-SOURCES.md) for the two preferred upstream repositories and the channel replacement policy.
+The links above are the expected Pages URLs; deployment and playback must be tested independently. The apps use static HTML, CSS and JavaScript with external browser libraries.
