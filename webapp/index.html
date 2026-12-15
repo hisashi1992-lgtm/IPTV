@@ -168,6 +168,10 @@
 .rail-footer #settingsOpen,.layout.expanded .rail-footer #settingsOpen{display:flex;align-items:center;justify-content:center;padding:0;gap:10px;width:100%}
 .layout:not(.expanded) #settingsOpen .settings-label{display:none}
 #settingsOpen .settings-symbol{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;line-height:1}
+/* Slow, subtle live indicator pulse; only while playback is active. */
+.live-mode[data-live="true"]{animation:live-indicator-breathe 3.2s ease-in-out infinite}
+@keyframes live-indicator-breathe{0%,100%{opacity:1}50%{opacity:.52}}
+@media(prefers-reduced-motion:reduce){.live-mode[data-live="true"]{animation:none}}
 </style>
 </head><body><main class="shell"><div class="layout" id="iptvLayout">
 <aside class="panel side" aria-label="頻道"><div class="rail-header"><button id="railToggle" aria-label="展開頻道選單" aria-expanded="false" title="展開／收合"><img class="app-icon" src="icon.svg" width="38" height="38" alt="IPTV"></button><span class="rail-title">IPTV</span></div>
@@ -334,7 +338,7 @@ await lazyEngine('Shaka Player','https://cdn.jsdelivr.net/npm/shaka-player@4.16.
 let activeName="",retryCount=0,mediaRecoveries=0,stalls=0,stableSince=0,lastProgress=0,lastPosition=-1,lastReport=0,fragMbps=null,fragMs=null,levelCount=0,wanted=false,recovering=false,blocked=false;
 const MAX_RETRIES=2;
 function log(msg){let t=new Date().toLocaleTimeString();const safe=String(msg).replace(/https?:\/\/[^\s]+/gi,'[URL hidden]');logbox.textContent=(logbox.textContent+"\n["+t+"] "+safe).slice(-12000);logbox.scrollTop=logbox.scrollHeight;}
-function status(s,msg){state.textContent=s;state.dataset.state=s;document.getElementById('liveMode').textContent=s==='播放中'?'● LIVE':'LIVE TV';detail.textContent=msg;if(s==="播放中"){wait.style.display="none";didStart=true}else if(s==="錯誤"||s==="待播放"){wait.style.display="grid";wait.textContent=msg==='請選擇頻道。'?'▶  LIVE TV':msg;}}
+function status(s,msg){state.textContent=s;state.dataset.state=s;const liveIndicator=document.getElementById('liveMode');liveIndicator.textContent=s==='播放中'?'● LIVE':'LIVE TV';liveIndicator.dataset.live=String(s==='播放中');detail.textContent=msg;if(s==="播放中"){wait.style.display="none";didStart=true}else if(s==="錯誤"||s==="待播放"){wait.style.display="grid";wait.textContent=msg==='請選擇頻道。'?'▶  LIVE TV':msg;}}
 function clearPlayer(){stopOther();engineName='HLS.js';clearTimeout(timer);timer=null;attempt++;wanted=false;recovering=false;blocked=false;const old=hls;hls=null;if(old){try{old.destroy()}catch(e){}}try{video.pause();video.removeAttribute('src');video.load()}catch(e){}didStart=false;stableSince=0;lastPosition=-1;lastProgress=performance.now();}
 function bufferAhead(){const t=video.currentTime,b=video.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=t+.05&&b.end(i)>=t)return Math.max(0,b.end(i)-t);return 0;}
 function diagnostics(){const q=video.getVideoPlaybackQuality?.();const dropped=q&&q.totalVideoFrames>0?(100*q.droppedVideoFrames/q.totalVideoFrames).toFixed(1)+'%':'—';let host='—';try{host=new URL(activeUrl).hostname}catch{}const bw=hls?.bandwidthEstimate,lat=hls?.latency;const lines=[engineName,host,'緩衝 '+bufferAhead().toFixed(1)+'s','片段 '+(fragMbps===null?'—':fragMbps.toFixed(1)+' Mbps / '+Math.round(fragMs)+' ms'),'估計頻寬 '+(Number.isFinite(bw)?(bw/1e6).toFixed(1)+' Mbps':'—'),'距直播 '+(Number.isFinite(lat)?lat.toFixed(1)+'s':'—'),'畫質 '+(video.videoWidth?video.videoWidth+'×'+video.videoHeight:'—')+' / '+(levelCount||'—')+' levels','掉幀 '+dropped,'卡頓 '+stalls+' / 重連 '+retryCount];const el=document.getElementById('streamStats');if(el)el.textContent=lines.join(' · ');return lines.join(' | ');}
