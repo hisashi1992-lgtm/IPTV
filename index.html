@@ -10,7 +10,7 @@
 .test-tools{display:grid;gap:8px;margin:14px 0 8px}.test-tools select,.test-tools input{width:100%;background:#0d1119;border:1px solid #363b49;color:#fff;border-radius:9px;padding:10px;font:inherit;font-size:13px}.source-list{max-height:66vh;overflow:auto;overscroll-behavior:contain}.source .row{align-items:flex-start}.source strong{overflow-wrap:anywhere}.source .dot{white-space:nowrap}.test-group{margin:16px 0 5px;color:#ffad8b;font-size:12px;font-weight:700}.test-tools button:disabled{opacity:.5}.test-tools .muted{margin:0}@media(max-width:760px){.source-list{max-height:55vh}}
 </style></head><body><main class="shell"><header class="top"><div><div class="brand">TVB <b>Multi Line</b></div><p class="sub">免費開源播放器 · 原有 TVB 線路及 Siumiu 精選</p></div><span class="badge">LIVE TV</span></header>
 <div class="layout"><section class="panel"><div class="screen"><video id="video" controls playsinline crossorigin="anonymous"></video><div class="waiting" id="waiting">選擇右邊來源，然後按播放<br>翡翠台及 TVB Plus 三條線路已由用戶測試成功</div></div><div class="player-info"><div class="row"><h2 id="current">TVB 翡翠台</h2><span class="badge" id="state">待播放</span></div><div class="muted" id="detail">會顯示載入／播放結果。來源可能已失效、跨域限制或者地區限制。</div><div class="controls"><button class="primary" id="play">▶ 播放</button><button id="retry">↻ 重試</button><button id="next">下一條線路</button><button id="copylog">複製診斷</button><label><input type="checkbox" id="auto" checked> 自動切換 TVB Plus</label><button id="stop">■ 停止</button><button id="full">⛶ 全螢幕</button></div><div class="log" id="log" aria-live="polite">Ready. 請選擇來源。</div></div></section>
-<aside class="panel side"><h3>頻道來源</h3><p class="muted">原有七條線路不變；電影及科幻測試線路請選獨立分類。</p><div class="test-tools"><p class="muted" id="importStatus" role="status">已保留 4 條精選 Siumiu 線路；來源授權及可用性未重新確認。</p><select id="sourceFilter" aria-label="來源分類"><option value="all">全部</option><option value="original">原有三條</option><option value="intl">Siumiu · 精選頻道</option><option value="movie">Movie &amp; Sci-Fi Test (9)</option></select><input id="sourceSearch" type="search" placeholder="搜尋頻道、畫質、後備線路" aria-label="搜尋頻道"></div><div id="sources" class="source-list"></div></aside></div><div class="foot">本頁只提供 HLS 播放，不繞過授權、地區或 CORS 限制；伺服器 401/403 同跨域錯誤不會以代理方式繞過。Chrome 無法保證每個遠端來源都可用。</div></main>
+<aside class="panel side"><h3>頻道來源</h3><p class="muted">原有線路不變；請在下拉選單選擇各來源獨立測試分類。</p><div class="test-tools"><p class="muted" id="importStatus" role="status">已保留 4 條精選 Siumiu 線路；來源授權及可用性未重新確認。</p><select id="sourceFilter" aria-label="來源分類"><option value="all">全部</option><option value="original">原有三條</option><option value="intl">Siumiu · 精選頻道</option><option value="movie">Movie &amp; Sci-Fi Test (9)</option><option value="ihktest">IHKHK Test (22)</option><option value="yytest">yy-niuma Test (2)</option><option value="nexustest">IPTV Nexus Test (79)</option></select><input id="sourceSearch" type="search" placeholder="搜尋頻道、畫質、後備線路" aria-label="搜尋頻道"></div><div id="sources" class="source-list"></div><details id="nexusMetadataPanel" hidden style="margin-top:14px"><summary class="muted" style="cursor:pointer">IPTV Nexus · 新增 66 個頻道資料（沒有直播線路）</summary><div id="nexusMetadataList" class="muted" style="max-height:220px;overflow:auto;margin-top:8px"></div></details></aside></div><div class="foot">本頁只提供 HLS 播放，不繞過授權、地區或 CORS 限制；伺服器 401/403 同跨域錯誤不會以代理方式繞過。Chrome 無法保證每個遠端來源都可用。</div></main>
 <script>
 const sources=[
   {
@@ -105,22 +105,642 @@ const sources=[
     "detail": "iptv-org #44921 · 待測試 · 授權未確認",
     "group": "movie",
     "url": "https://gpuserver5.tier1streams.com/SYFY/index.m3u8"
+  },
+  {
+    "name": "翡翠台",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://r.jdshipin.com/62WM7"
+  },
+  {
+    "name": "HOY TV",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://cdn5.163189.xyz/163189/hoy2"
+  },
+  {
+    "name": "Fear Factor",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://jmp2.uk/stvp-CA18000010N"
+  },
+  {
+    "name": "Love Pets",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://jmp2.uk/stvp-CA300017ZS"
+  },
+  {
+    "name": "PBS Travel",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://jmp2.uk/stvp-CA13000084U"
+  },
+  {
+    "name": "Pokémon",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://jmp2.uk/stvp-CA51000018R"
+  },
+  {
+    "name": "World Poker Tour",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://jmp2.uk/stvp-CABD1200013IH"
+  },
+  {
+    "name": "Gillette Public Access Television Channel 189",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream11.champds.com/LIVE/GilletteWYLIVE3/GilletteWYLIVE3.m3u8"
+  },
+  {
+    "name": "KOCT Channel 19 (720p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream10.champds.com/LIVE/KOCTCALIVE2/KOCTCALIVE2.m3u8"
+  },
+  {
+    "name": "Gillette Public Access Television Channel 190",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream11.champds.com/LIVE/GilletteWYLIVE/GilletteWYLIVE.m3u8"
+  },
+  {
+    "name": "HLAJ-DTV (352p) [Not 24/7]",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://wowza.jejumbc.com/live/tv_jejumbc/playlist.m3u8"
+  },
+  {
+    "name": "HLDQ-DTV (406p) [Not 24/7]",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://61.85.197.53:1935/jtv_live/myStream/playlist.m3u8"
+  },
+  {
+    "name": "KOCT Channel 18 (720p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream10.champds.com/LIVE/KOCTCALIVE/KOCTCALIVE.m3u8"
+  },
+  {
+    "name": "ATL 26",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream11.champds.com/LIVE/AtlantaGALIVE/AtlantaGALIVE.m3u8"
+  },
+  {
+    "name": "FGTV (United States)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream11.champds.com/LIVE/FultonCoGALIVE/FultonCoGALIVE.m3u8"
+  },
+  {
+    "name": "Gillette Public Access Television Channel 192",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream11.champds.com/LIVE/GilletteWYLIVE2/GilletteWYLIVE2.m3u8"
+  },
+  {
+    "name": "Yuma77",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://securestream10.champds.com/LIVE/YumaCoAZLIVE/YumaCoAZLIVE.m3u8"
+  },
+  {
+    "name": "Gugbang TV (1080p) [Not 24/7]",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://mediaworks.dema.mil.kr:1935/live_edge/cudo.sdp/playlist.m3u8"
+  },
+  {
+    "name": "Novelisima (1080p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://138.59.177.78:9999/play/a0gg/index.m3u8"
+  },
+  {
+    "name": "TSTV (720p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "https://reflector.watchtstv.com/hls/livestream.m3u8"
+  },
+  {
+    "name": "UniMas Mountain (1080p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://168.228.44.241:9997/play/a09e/index.m3u8"
+  },
+  {
+    "name": "Univision WLTV-DT (720p)",
+    "detail": "IHKHK · 2026-12-17 · 待確認播放及授權",
+    "group": "ihktest",
+    "url": "http://168.228.44.241:9997/play/a09d/index.m3u8"
+  },
+  {
+    "name": "无线新闻",
+    "detail": "yy-niuma · 2026-12-17 · 待確認播放及授權 · 路徑疑似其他頻道，請核對內容",
+    "group": "yytest",
+    "url": "https://d3k8wzt41aflvx.cloudfront.net/RAINEWS24/Live.m3u8"
+  },
+  {
+    "name": "有线电视新闻",
+    "detail": "yy-niuma · 2026-12-17 · 待確認播放及授權",
+    "group": "yytest",
+    "url": "http://cm61-10-2-143.hkcable.com.hk/live_freedirect/freehd209_h.live/chunklist_w1949275579.m3u8"
+  },
+  {
+    "name": "Aden TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/ye/xx/aden/index.m3u8"
+  },
+  {
+    "name": "Afroturk TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/naturaltv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "Al Ekhbariya",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/4.m3u8"
+  },
+  {
+    "name": "Alkhuzama Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/18.m3u8"
+  },
+  {
+    "name": "Al Quran Al Kareem TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/7.m3u8"
+  },
+  {
+    "name": "Al Riyadh Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/12.m3u8"
+  },
+  {
+    "name": "Al Saudiya",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/2.m3u8"
+  },
+  {
+    "name": "Al-Souriya TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/sy/xx/syria/index.m3u8"
+  },
+  {
+    "name": "Al Sunnah Al Nabawiyah TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/6.m3u8"
+  },
+  {
+    "name": "Altas TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/altastv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "Animal Planet",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Animal-Planet-HD/index.m3u8"
+  },
+  {
+    "name": "Atreseries Internacional",
+    "detail": "IPTV Nexus · 2026-12-17 · 576i · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://200.115.120.1:8000/play/ca0101/index.m3u8"
+  },
+  {
+    "name": "Atreseries Internacional",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080i · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://45.5.117.57:8999/play/a0gk/index.m3u8"
+  },
+  {
+    "name": "B1 HD",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080i · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://hls02ns.antenaplay.ro/hls/b1-tv-hd/index.m3u8"
+  },
+  {
+    "name": "Baby",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · Geo-blocked · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://d1zqtf09wb8nt5.cloudfront.net/livehls/oil/freetv/live/baby_new/live.livx/playlist.m3u8"
+  },
+  {
+    "name": "Bahrain International",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/bh/xx/bahrain_international/index.m3u8"
+  },
+  {
+    "name": "Bahrain TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/bh/xx/bahrain/index.m3u8"
+  },
+  {
+    "name": "Band RS",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://streaming.sattvgo.com.br/BAND_RS_HD/playlist.m3u8"
+  },
+  {
+    "name": "BloombergHT",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?app=web"
+  },
+  {
+    "name": "Boomerang",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Boomerang/index.m3u8"
+  },
+  {
+    "name": "Canale Italia",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://liveac915ha.streamcloud.it/channel11/playlist.m3u8"
+  },
+  {
+    "name": "Cartoonito",
+    "detail": "IPTV Nexus · 2026-12-17 · 576p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Cartoonito-HD/index.m3u8"
+  },
+  {
+    "name": "Cartoon Network",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Cartoon-Network/index.m3u8"
+  },
+  {
+    "name": "Cay TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · Geo-blocked · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/caytv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "CNN Brasil",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8"
+  },
+  {
+    "name": "Comedy Central",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8"
+  },
+  {
+    "name": "Discovery Channel",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Discovery-Channel/index.m3u8"
+  },
+  {
+    "name": "DreamWorks Channel Latin America Brazil",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/DREAMWORKS/index.m3u8"
+  },
+  {
+    "name": "EQUtv",
+    "detail": "IPTV Nexus · 2026-12-17 · 576p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://livestream-epiqa.akamaized.net/hls/live/2039453/EQUTV/master.m3u8"
+  },
+  {
+    "name": "ETV Manisa",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · Not 24/7 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/manisaetv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "FashionTV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://streaming.sattvgo.com.br/FASHION_TV_HD/playlist.m3u8"
+  },
+  {
+    "name": "Fortuna TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/ftvturk/bant1/playlist.m3u8"
+  },
+  {
+    "name": "FunBox",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://186.148.196.100:8000/play/a00d"
+  },
+  {
+    "name": "Gambero Rosso",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://amg14891-amg14891c3-amgplt0033.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg14891-amg14891c3-amgplt0033/playlist.m3u8"
+  },
+  {
+    "name": "Guneydogu TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/gtv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "History 2 Latin America Brazil",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/HISTORY_2/index.m3u8"
+  },
+  {
+    "name": "History",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/HISTORY/index.m3u8"
+  },
+  {
+    "name": "Holy Quran Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/13.m3u8"
+  },
+  {
+    "name": "Icel TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · Not 24/7 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/iceltv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "ITV1",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8"
+  },
+  {
+    "name": "ITV2",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8"
+  },
+  {
+    "name": "ITV3",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8"
+  },
+  {
+    "name": "ITV4",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8"
+  },
+  {
+    "name": "Jeddah Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/15.m3u8"
+  },
+  {
+    "name": "Kanal 32",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · Not 24/7 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/kanal32/bant1/playlist.m3u8"
+  },
+  {
+    "name": "KRAL Pop TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web"
+  },
+  {
+    "name": "KSA Sports 1",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/9.m3u8"
+  },
+  {
+    "name": "KSA Sports 2",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/10.m3u8"
+  },
+  {
+    "name": "KSA Sports 3",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/16.m3u8"
+  },
+  {
+    "name": "KSA Sports 4",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/17.m3u8"
+  },
+  {
+    "name": "La 5",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · Geo-blocked · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-ka/ka-clr.isml/index.m3u8"
+  },
+  {
+    "name": "Line TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · Not 24/7 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/linetv/bant1/playlist.m3u8"
+  },
+  {
+    "name": "LuaLua TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/bh/xx/lualua/index.m3u8"
+  },
+  {
+    "name": "MTürk TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/muglaturk/bant1/playlist.m3u8"
+  },
+  {
+    "name": "MTV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/MTV-Music/index.m3u8"
+  },
+  {
+    "name": "Nickelodeon",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Nickelodeon/index.m3u8"
+  },
+  {
+    "name": "Nidae AlIslam Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/14.m3u8"
+  },
+  {
+    "name": "NOW TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8"
+  },
+  {
+    "name": "Radio Italia TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 576p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8"
+  },
+  {
+    "name": "Radio Radio TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://200912.global.ssl.fastly.net/646b335e2291a2022444bb7c/live_abeef7b0903711eeb7c62796fbf7de76/index.m3u8"
+  },
+  {
+    "name": "Record News",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://streaming.sattvgo.com.br/RECORD_NEWS_HD/playlist.m3u8"
+  },
+  {
+    "name": "RecordTV Sao Paulo",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/RECORD_SP/index.m3u8"
+  },
+  {
+    "name": "Rei TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://64b16f23efbee.streamlock.net/reitv/reitv/playlist.m3u8"
+  },
+  {
+    "name": "Saudia Radio",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/11.m3u8"
+  },
+  {
+    "name": "SBC",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/1.m3u8"
+  },
+  {
+    "name": "Sky Kids",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://85.237.89.70:9590/uk-s/Sky-Kids-HD/index.m3u8"
+  },
+  {
+    "name": "Syrian News Channel",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/sy/xx/syria_news/index.m3u8"
+  },
+  {
+    "name": "Thikrayat TV",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://m3u8-byte.alwaysdata.net/live/3.m3u8"
+  },
+  {
+    "name": "Tooncast Brasil",
+    "detail": "IPTV Nexus · 2026-12-17 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8"
+  },
+  {
+    "name": "TRT Spor",
+    "detail": "IPTV Nexus · 2026-12-17 · 1440p · Geo-blocked · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8"
+  },
+  {
+    "name": "TürkHaber",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/turkhaber/bant1/playlist.m3u8"
+  },
+  {
+    "name": "TV 1",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/tv1/bant1/playlist.m3u8"
+  },
+  {
+    "name": "TV3",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/a3/index.m3u8"
+  },
+  {
+    "name": "TV 52",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · Not 24/7 · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://edge.taksimbilisim.com/tv52/bant1/playlist.m3u8"
+  },
+  {
+    "name": "TV Brasil",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/TV_BRASIL/index.m3u8"
+  },
+  {
+    "name": "TV Cancao Nova",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://streaming.sattvgo.com.br/CANCAO_NOVA_HD/playlist.m3u8"
+  },
+  {
+    "name": "TV Globo Sao Paulo",
+    "detail": "IPTV Nexus · 2026-12-17 · 720p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8"
+  },
+  {
+    "name": "Video Mediterraneo",
+    "detail": "IPTV Nexus · 2026-12-17 · 1080p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "https://vdnwndmsc1-bfbe5f347ac4424faf719dda285bc39e.msvdn.net/live/S54897858/4gWO7tTzpK3N/playlist.m3u8"
+  },
+  {
+    "name": "Yemen Shabab Channel",
+    "detail": "IPTV Nexus · 2026-12-17 · 576p · 待確認播放及授權",
+    "group": "nexustest",
+    "url": "http://edge01.cdn.omxx.net/live/ar/ye/xx/sheba/index.m3u8"
   }
 ];
+const nexusMetadata=[{"name":"ABSY TV","country":"CD"},{"name":"AL24 News International","country":"DZ"},{"name":"Alkass SHOOF 3","country":"QA"},{"name":"Arutz HaKochavim","country":"IL"},{"name":"Arutz HaTeva","country":"IL"},{"name":"Bartok Radio","country":"HU"},{"name":"beIN Sports Xtra 3","country":"QA"},{"name":"beIN Sports Xtra 4","country":"QA"},{"name":"beIN Sports Xtra 5","country":"QA"},{"name":"beIN Sports Xtra 6","country":"QA"},{"name":"beIN Sports Xtra 7","country":"QA"},{"name":"beIN Sports Xtra 8","country":"QA"},{"name":"beIN Sports Xtra 9","country":"QA"},{"name":"Bravo Television","country":"CD"},{"name":"Brik TV","country":"RW"},{"name":"Claro Sports 1","country":"CO"},{"name":"Claro Sports 2","country":"CO"},{"name":"Cliente Claro","country":"CO"},{"name":"CNBC DACH","country":"DE"},{"name":"CREP TV","country":"CD"},{"name":"Danko Radio","country":"HU"},{"name":"DFB.TV","country":"DE"},{"name":"Discovery Family Middle East","country":"US"},{"name":"eClutch Access","country":"AE"},{"name":"eClutch Arabic","country":"AE"},{"name":"eClutch Live 1","country":"AE"},{"name":"Ecopolis TV","country":"CD"},{"name":"ERB TV","country":"CD"},{"name":"FreeTV Comedy","country":"IL"},{"name":"FreeTV Comedy 2","country":"IL"},{"name":"FreeTV Doco","country":"IL"},{"name":"FreeTV Drama","country":"IL"},{"name":"FreeTV Food","country":"IL"},{"name":"FreeTV Lifestyle","country":"IL"},{"name":"FreeTV Movies Action","country":"IL"},{"name":"FreeTV Movies Comedy","country":"IL"},{"name":"FreeTV Movies Drama","country":"IL"},{"name":"FreeTV Movies Family","country":"IL"},{"name":"FreeTV Movies Horror","country":"IL"},{"name":"FreeTV Movies Israeli","country":"IL"},{"name":"FreeTV Movies Romantic","country":"IL"},{"name":"FreeTV Movies Thriller","country":"IL"},{"name":"FreeTV Music","country":"IL"},{"name":"FreeTV Series Global","country":"IL"},{"name":"HV Television","country":"CD"},{"name":"Kaybo Classics","country":"US"},{"name":"Kin Actu TV","country":"CD"},{"name":"Kossuth Radio","country":"HU"},{"name":"Kunooz Al-Hilal TV","country":"SD"},{"name":"Lifa TV","country":"CD"},{"name":"MIXIA TV","country":"ES"},{"name":"Music Gold","country":"PL"},{"name":"MusicPlus TV","country":"HU"},{"name":"Music TV PL","country":"PL"},{"name":"OSN Showcase Classics","country":"AE"},{"name":"Petofi Radio","country":"HU"},{"name":"Radio 1","country":"HU"},{"name":"RTBC","country":"CG"},{"name":"RTK Monde","country":"CD"},{"name":"RTNC 4","country":"CD"},{"name":"Saba TV","country":"YE"},{"name":"Social Television","country":"CD"},{"name":"Terre Jaune TV","country":"CD"},{"name":"TV21","country":"BG"},{"name":"USN TV","country":"CD"},{"name":"Yaman Kids","country":"YE"}];
 const video=document.getElementById('video'),logbox=document.getElementById('log'),state=document.getElementById('state'),detail=document.getElementById('detail'),wait=document.getElementById('waiting');
 let hls=null,index=0,activeUrl="",didStart=false,attempt=0,timer=null;
 function log(msg){let t=new Date().toLocaleTimeString();logbox.textContent+="\n["+t+"] "+msg;logbox.scrollTop=logbox.scrollHeight;}
 function status(s,msg){state.textContent=s;detail.textContent=msg;if(s==="播放中"){wait.style.display="none";didStart=true}else if(s==="錯誤"||s==="待播放"){wait.style.display="grid";wait.textContent=msg;}}
 function clearPlayer(){clearTimeout(timer);attempt++;try{video.pause();video.removeAttribute('src');video.load()}catch(e){}if(hls){hls.destroy();hls=null;}didStart=false;}
-const playlists=[{group:'intl',label:'精選頻道'},{group:'movie',label:'Movie & Sci-Fi Test'}];
+const playlists=[{group:'intl',label:'精選頻道'},{group:'movie',label:'Movie & Sci-Fi Test'},{group:'ihktest',label:'IHKHK Test'},{group:'yytest',label:'yy-niuma Test'},{group:'nexustest',label:'IPTV Nexus Test'}];
+const newTestGroups=new Set(['ihktest','yytest','nexustest']);
 const filterEl=document.getElementById('sourceFilter'),searchEl=document.getElementById('sourceSearch');
-function visibleIndices(){const filter=filterEl.value,q=searchEl.value.trim().toLowerCase();return sources.map((s,i)=>i).filter(i=>{const s=sources[i];return (filter==='all'?s.group!=='movie':(s.group||'original')===filter)&&(!q||(s.name+' '+s.detail).toLowerCase().includes(q))});}
-function draw(){const el=document.getElementById('sources');el.replaceChildren();const fragment=document.createDocumentFragment();let last='';for(const i of visibleIndices()){const s=sources[i],group=s.group||'original';if(group!==last){const h=document.createElement('div');h.className='test-group';h.textContent=group==='original'?'原有三條線路':group==='movie'?'Movie & Sci-Fi Test · 未驗證':'Siumiu · '+playlists.find(p=>p.group===group).label;fragment.append(h);last=group;}const b=document.createElement('button');b.className='source'+(index===i?' active':'');const r=document.createElement('div');r.className='row';const title=document.createElement('strong');title.textContent=s.name;const dot=document.createElement('span');dot.className='dot';dot.textContent=index===i?'● SELECTED':'● 待播放';r.append(title,dot);const small=document.createElement('small');small.textContent=s.detail;b.append(r,small);b.onclick=()=>{index=i;draw();load(s.url,s.name)};fragment.append(b);}if(!fragment.childNodes.length){const msg=document.createElement('p');msg.className='muted';msg.textContent='沒有符合條件的線路。';fragment.append(msg);}el.append(fragment);}
-const importStatus=document.getElementById('importStatus');filterEl.onchange=()=>{importStatus.textContent=filterEl.value==='movie'?'9 條公開清單記錄，未確認播放、授權、語言及地區限制；不繞過存取限制。':'已保留 4 條精選 Siumiu 線路；來源授權及可用性未重新確認。';draw();};searchEl.oninput=draw;
+function visibleIndices(){const filter=filterEl.value,q=searchEl.value.trim().toLowerCase();return sources.map((s,i)=>i).filter(i=>{const s=sources[i];return (filter==='all'?s.group!=='movie'&&!newTestGroups.has(s.group):(s.group||'original')===filter)&&(!q||(s.name+' '+s.detail).toLowerCase().includes(q))});}
+function draw(){const el=document.getElementById('sources');el.replaceChildren();const fragment=document.createDocumentFragment();let last='';for(const i of visibleIndices()){const s=sources[i],group=s.group||'original';if(group!==last){const h=document.createElement('div');h.className='test-group';h.textContent=group==='original'?'原有三條線路':group==='movie'?'Movie & Sci-Fi Test · 未驗證':newTestGroups.has(group)?playlists.find(p=>p.group===group).label+' · 未驗證':'Siumiu · '+playlists.find(p=>p.group===group).label;fragment.append(h);last=group;}const b=document.createElement('button');b.className='source'+(index===i?' active':'');const r=document.createElement('div');r.className='row';const title=document.createElement('strong');title.textContent=s.name;const dot=document.createElement('span');dot.className='dot';dot.textContent=index===i?'● SELECTED':'● 待播放';r.append(title,dot);const small=document.createElement('small');small.textContent=s.detail;b.append(r,small);b.onclick=()=>{index=i;draw();load(s.url,s.name)};fragment.append(b);}if(!fragment.childNodes.length){const msg=document.createElement('p');msg.className='muted';msg.textContent='沒有符合條件的線路。';fragment.append(msg);}el.append(fragment);}
+const importStatus=document.getElementById('importStatus');const metadataPanel=document.getElementById('nexusMetadataPanel');const metadataList=document.getElementById('nexusMetadataList');for(const item of nexusMetadata){const row=document.createElement('div');row.textContent=item.name+' · '+item.country;metadataList.append(row);}filterEl.onchange=()=>{metadataPanel.hidden=filterEl.value!=='nexustest';importStatus.textContent=newTestGroups.has(filterEl.value)?(sources.filter(s=>s.group===filterEl.value).length+' 條 GitHub 新增或更新線路；未確認播放、授權及地區可用性。請只測試獲授權來源。'):filterEl.value==='movie'?'9 條公開清單記錄，未確認播放、授權、語言及地區限制；不繞過存取限制。':'已保留 4 條精選 Siumiu 線路；來源授權及可用性未重新確認。';draw();};searchEl.oninput=draw;
 async function load(url,name,httpsRetry=false){clearPlayer();const run=attempt;activeUrl=url;if(!httpsRetry)logbox.textContent='';document.getElementById('current').textContent=name;status('載入中','正在連接串流，請查看播放器及錯誤記錄。');log((httpsRetry?'HTTPS retry: ':'Source: ')+name);
 const mixed=location.protocol==='https:'&&url.startsWith('http:');
 if(mixed)log('HTTP 原始線路：交由瀏覽器正常請求；可能受 Mixed Content 限制。');
-function retrySecure(code,reason){if(run!==attempt||!mixed||httpsRetry||didStart||![0,404,408,410,500,502,503,504].includes(Number(code)))return false;const secure=new URL(url);secure.protocol='https:';log('原始 HTTP 請求失敗（'+reason+'），嘗試相同地址的 HTTPS 版本一次。');load(secure.href,name,true);return true;}
+function retrySecure(code,reason){if(newTestGroups.has(sources[index]?.group)||run!==attempt||!mixed||httpsRetry||didStart||![0,404,408,410,500,502,503,504].includes(Number(code)))return false;const secure=new URL(url);secure.protocol='https:';log('原始 HTTP 請求失敗（'+reason+'），嘗試相同地址的 HTTPS 版本一次。');load(secure.href,name,true);return true;}
 if(/\.flv(?:\?|$)/i.test(url)){status('錯誤','FLV 格式不是本頁 HLS 播放器支援類型。');return;}
 if(window.Hls&&Hls.isSupported()){const player=new Hls({enableWorker:true,lowLatencyMode:false,manifestLoadingTimeOut:12000,manifestLoadingMaxRetry:2});hls=player;player.on(Hls.Events.ERROR,(_,data)=>{if(run!==attempt||hls!==player)return;log('HLS '+data.type+' / '+data.details+' / fatal='+data.fatal);const code=Number(data.response?.code??data.networkDetails?.status??0);log('HTTP '+code+' | '+(data.response?.text||data.reason||'No readable response').toString().slice(0,160));if(data.fatal){if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&/^manifestLoad/.test(data.details||'')&&retrySecure(code,data.details))return;status('錯誤','串流載入失敗：'+data.details+' | HTTP '+code+(code===0?'（瀏覽器未提供 HTTP 回應：可能 Mixed Content、CORS、DNS、TLS 或網絡問題）':''));if(index===1&&document.getElementById('auto').checked&&![401,403,451].includes(code)){log('3 秒後切換下一條 TVB Plus');timer=setTimeout(()=>{if(run===attempt){index=2;draw();load(sources[index].url,sources[index].name)}},3000);}if(hls===player){hls=null;player.destroy();}}});player.on(Hls.Events.MANIFEST_PARSED,()=>{if(run!==attempt||hls!==player)return;log('Manifest parsed');video.play().catch(e=>log('需手動按播放：'+e.message))});player.attachMedia(video);try{player.loadSource(url)}catch(e){log('載入請求錯誤：'+e.message);if(!retrySecure(0,e.message)){status('錯誤',e.message);if(hls===player){hls=null;player.destroy();}}}}
 else if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().catch(e=>{if(run!==attempt)return;log('原生播放：'+e.message);if(e.name==='NotSupportedError')retrySecure(0,e.message);else log('需手動按播放');});}
